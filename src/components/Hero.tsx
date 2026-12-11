@@ -5,8 +5,8 @@ export default function Hero() {
     <section id="top" className="relative flex min-h-[100svh] items-center overflow-hidden">
       <img
         src="./860031061_1113859768032395_7795015095183799017_n.jpg"
-        alt="Tennisspielerin auf dem Platz"
-        className="absolute inset-0 h-full w-full object-cover object-top"
+        alt="Zwei Tennisspieler am Netz"
+        className="absolute inset-0 h-full w-full -scale-x-100 object-cover object-top"
       />
       <div className="absolute inset-0 bg-gradient-to-r from-stone-950/90 via-stone-950/60 to-stone-950/20" />
       <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-stone-950 to-transparent" />

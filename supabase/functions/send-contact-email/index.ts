@@ -59,8 +59,16 @@ Deno.serve(async (request: Request) => {
       }),
     });
 
-    if (!providerResponse.ok) {
-      console.error('Email provider rejected contact request', providerResponse.status);
+    const providerPayload = await providerResponse.json().catch(() => null) as {
+      success?: boolean | string;
+      message?: string;
+    } | null;
+
+    if (
+      !providerResponse.ok ||
+      (providerPayload?.success !== true && providerPayload?.success !== 'true')
+    ) {
+      console.error('Email provider rejected contact request', providerResponse.status, providerPayload?.message);
       return jsonResponse({ error: 'Die Nachricht konnte nicht versendet werden.' }, 502);
     }
 

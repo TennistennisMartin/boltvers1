@@ -18,7 +18,7 @@ const contactLinks = [
     icon: Mail,
     label: 'E-Mail',
     value: 'Martin Supnig',
-    href: '#kontakt',
+    href: '#kontakt-form',
   },
 ];
 
@@ -55,7 +55,8 @@ export default function Contact() {
         }),
       });
 
-      if (!response.ok) {
+      const result = await response.json().catch(() => null) as { ok?: boolean } | null;
+      if (!response.ok || result?.ok !== true) {
         throw new Error('E-Mail konnte nicht versendet werden');
       }
 
@@ -129,7 +130,7 @@ export default function Contact() {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-5">
+            <form id="kontakt-form" onSubmit={handleSubmit} className="scroll-mt-28 space-y-5">
               <h3 className="text-xl font-semibold text-white">
                 Stunde direkt anfragen
               </h3>
