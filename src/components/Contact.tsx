@@ -1,5 +1,5 @@
 import { FormEvent, useState } from 'react';
-import { Instagram, Mail, Globe, Send, CheckCircle2 } from 'lucide-react';
+import { Instagram, Mail, Globe, Send, Loader2, CheckCircle2 } from 'lucide-react';
 
 const contactLinks = [
   {
@@ -22,7 +22,10 @@ const contactLinks = [
   },
 ];
 
-type Status = 'idle' | 'sent';
+type Status = 'idle' | 'sending' | 'sent' | 'error';
+
+const functionsUrl = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/send-contact-email`;
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
 
 export default function Contact() {
   const [name, setName] = useState('');
@@ -30,21 +33,39 @@ export default function Contact() {
   const [message, setMessage] = useState('');
   const [status, setStatus] = useState<Status>('idle');
 
-  function handleSubmit(e: FormEvent) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const subject = `Anfrage Tennisstunde von ${name.trim()}`;
-    const body = [
-      `Name: ${name.trim()}`,
-      `E-Mail: ${email.trim()}`,
-      '',
-      message.trim(),
-    ].join('\n');
+    setStatus('sending');
 
-    window.location.href = `mailto:martin.supnig@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setStatus('sent');
-    setName('');
-    setEmail('');
-    setMessage('');
+    const formData = new FormData(e.currentTarget);
+    const website = String(formData.get('website') ?? '');
+
+    try {
+      const response = await fetch(functionsUrl, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${supabaseAnonKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          message: message.trim(),
+          website,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('E-Mail konnte nicht versendet werden');
+      }
+
+      setStatus('sent');
+      setName('');
+      setEmail('');
+      setMessage('');
+    } catch {
+      setStatus('error');
+    }
   }
 
   const inputClass =
@@ -94,11 +115,11 @@ export default function Contact() {
             <div className="flex h-full min-h-[380px] flex-col items-center justify-center text-center">
               <CheckCircle2 className="h-14 w-14 text-lime-400" />
               <h3 className="mt-6 text-2xl font-semibold text-white">
-                E-Mail ist vorbereitet
+                Anfrage wurde versendet
               </h3>
               <p className="mt-3 max-w-sm leading-relaxed text-stone-400">
-                Dein E-Mail-Programm wurde geöffnet. Prüfe bitte noch einmal die
-                Empfängeradresse und sende die Anfrage dort ab.
+                Deine Nachricht wurde direkt an Martin Supnig gesendet. Er meldet
+                sich so bald wie möglich bei dir.
               </p>
               <button
                 onClick={() => setStatus('idle')}
@@ -158,12 +179,33 @@ export default function Contact() {
                 />
               </div>
 
+              <div className="hidden" aria-hidden="true">
+                <label htmlFor="website">Website</label>
+                <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+              </div>
+
+              {status === 'error' && (
+                <p className="rounded-lg bg-red-500/10 px-4 py-3 text-sm text-red-300">
+                  Deine Nachricht konnte gerade nicht versendet werden. Bitte versuche es noch einmal.
+                </p>
+              )}
+
               <button
                 type="submit"
+                disabled={status === 'sending'}
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-lime-400 px-6 py-3.5 font-semibold text-stone-950 transition hover:bg-lime-300 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                <Send className="h-4 w-4" />
-                Anfrage per E-Mail senden
+                {status === 'sending' ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    Wird gesendet …
+                  </>
+                ) : (
+                  <>
+                    <Send className="h-4 w-4" />
+                    Anfrage senden
+                  </>
+                )}
               </button>
             </form>
           )}

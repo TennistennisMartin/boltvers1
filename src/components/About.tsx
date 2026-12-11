@@ -18,13 +18,6 @@ export default function About() {
               className="aspect-[4/3] w-full object-cover transition duration-500 hover:scale-105"
             />
           </div>
-          <div className="absolute -bottom-6 -right-4 hidden w-52 overflow-hidden rounded-2xl border-4 border-stone-950 shadow-2xl sm:block lg:-right-8">
-            <img
-              src="./47022a6e-6127-4db6-ac9e-e3a67d9afa48.JPG"
-              alt="Tennisbälle"
-              className="aspect-[4/5] w-full object-cover"
-            />
-          </div>
         </div>
 
         <div>

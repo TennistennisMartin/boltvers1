@@ -33,23 +33,18 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="fragen" className="scroll-mt-20 border-y border-white/5 bg-stone-900/50 py-24 sm:py-32">
-      <div className="mx-auto grid max-w-6xl items-start gap-14 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-        <div className="lg:sticky lg:top-28">
-          <div className="relative overflow-hidden rounded-3xl">
-            <img
-              src="./mario-gogh-8xaMOOkKNsw-unsplash.jpeg"
-              alt="Tennisball auf einem blauen Tennisplatz"
-              className="aspect-[4/5] w-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-stone-950/50 via-transparent to-transparent" />
-            <div className="absolute bottom-5 left-5 rounded-full border border-white/20 bg-stone-950/70 px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] text-lime-300 backdrop-blur-sm">
-              Gut zu wissen
-            </div>
-          </div>
-        </div>
+    <section id="fragen" className="relative isolate overflow-hidden border-y border-white/5 py-24 sm:py-32">
+      <img
+        src="./mario-gogh-8xaMOOkKNsw-unsplash.jpeg"
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+      <div className="absolute inset-0 bg-stone-950/75" />
+      <div className="absolute inset-0 bg-gradient-to-b from-stone-950/70 via-stone-950/80 to-stone-950/90" />
 
-        <div>
+      <div className="relative mx-auto max-w-4xl px-6">
+        <div className="rounded-3xl border border-white/10 bg-stone-950/70 p-6 backdrop-blur-sm sm:p-10">
           <p className="text-sm font-semibold uppercase tracking-[0.2em] text-lime-400">
             Fragen
           </p>

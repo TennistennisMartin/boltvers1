@@ -1,0 +1,9 @@
+{
+  "projectId": "73586774",
+  "functions": {
+    "send-contact-email": {
+      "hasChanged": false,
+      "hash": "0607d811a28dbbcedd8a1a0ef70c81cec94b3141c5b5de6bb1f6e95a8f1967a7"
+    }
+  }
+}
